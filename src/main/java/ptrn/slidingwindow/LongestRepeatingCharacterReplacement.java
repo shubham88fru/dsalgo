@@ -80,7 +80,7 @@ public class LongestRepeatingCharacterReplacement {
                 //If yes, means till we added the curr char, our
                 //window was just perfect i.e. just with the right set
                 //of chars which could be replaced to give us a valid string
-                //with all same chars. But, now, we'll have to slid our window, since
+                //with all same chars. But, now, we'll have to slide our window, since
                 //this window is no longer valid.
                 char toRemove = s.charAt(start);
                 mp.put(toRemove, mp.get(toRemove)-1);

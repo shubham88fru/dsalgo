@@ -11,6 +11,11 @@ public class NonOverlappingIntervals {
         return revise2(intervals);
     }
 
+    /**
+     * Reasoning based on my greedy soln @see {@link ptrn.greedy.NonOverlappingIntervals}
+     * @param intervals
+     * @return
+     */
     private int revise2(int[][] intervals) {
         Comparator<int[]> cmp = (i1, i2) -> i1[0] - i2[0];
         Arrays.sort(intervals, cmp);

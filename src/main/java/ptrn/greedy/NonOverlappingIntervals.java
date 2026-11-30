@@ -28,8 +28,8 @@ public class NonOverlappingIntervals {
         /**
          For every interval (assuming the intervals array is sorted at this point),
          check if the current interval in overlapping with the previous interval.
-         If so, then chose the interval that has shorted end, because it is less
-         likely to overlapp with the next interval.
+         If so, then chose the interval that has shorter end, because it is less
+         likely to overlap with the next interval.
 
          */
         for (int i=1; i<intervals.length; i++) {

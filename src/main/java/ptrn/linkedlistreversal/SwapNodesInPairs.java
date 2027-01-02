@@ -4,6 +4,12 @@ package ptrn.linkedlistreversal;
 //@check - https://www.educative.io/module/page/Z4JLg2tDQPVv6QjgO/10370001/4976190424350720/5971110454886400
 public class SwapNodesInPairs {
     public ListNode swapPairs(ListNode head) {
+//        return approach1(head);
+        return approach2(head);
+    }
+    
+    
+    private ListNode approach1(ListNode head) {
         if (head == null) return null;
 
         /**
@@ -30,6 +36,36 @@ public class SwapNodesInPairs {
             start += k;
             end += k;
             curr = batchInfo.next;
+        }
+
+        return head;
+    }
+    
+    private ListNode approach2(ListNode head) {
+        if (head == null) return null;
+        int i = 0;
+        ListNode curr = head;
+        ListNode prevTail = null;
+        while (curr != null) {
+            ListNode first = curr;
+            ListNode second = curr;
+            if (first.next != null) {
+                ListNode next = first.next.next;
+                second = first.next;
+
+                second.next = first;
+                first.next = null;
+
+                curr = next;
+
+                if (i == 0) head = second;
+
+                i += 1;
+            } else curr = curr.next;
+
+            if (prevTail != null) prevTail.next = second;
+
+            prevTail = first;
         }
 
         return head;
